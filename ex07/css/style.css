@@ -1,0 +1,146 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #f0f0f0;
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 30px 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #d9d9d9;
+}
+
+.main-header {
+    background-color: #c8102e;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    padding: 16px;
+}
+
+.sub-header {
+    background-color: #fadadd;
+    color: #c8102e;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    padding: 10px;
+}
+
+.col-left {
+    width: 48%;
+    border-right: 1px solid #ececec;
+}
+
+.col-right {
+    width: 52%;
+    padding: 25px 25px 0 25px;
+    vertical-align: top;
+}
+
+.right-wrapper {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.right-text {
+    flex: 1.4;
+}
+
+.right-image {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.right-image img {
+    width: 100%;
+    max-width: 185px;
+    height: auto;
+    border: 1px solid #eee;
+}
+
+.col-right-bottom {
+    padding: 0 25px 20px 25px;
+}
+
+.extra-line {
+    font-size: 14px;
+    color: #111111;
+    padding-left: 18px;
+}
+
+.right-text ul li:last-child {
+    display: none;
+}
+
+.bottom-row {
+    padding: 15px 25px 35px 25px;
+}
+
+.section-title {
+    color: #c8102e;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.section-title:first-child {
+    margin-top: 0;
+}
+
+.section-title::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border: 1px solid #c8102e;
+}
+
+ul {
+    list-style-type: disc;
+    padding-left: 18px;
+    color: #111111;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+ul li {
+    margin-bottom: 6px;
+}
+
+@media (max-width: 768px) {
+    .col-left {
+        display: none;
+    }
+    .right-wrapper {
+        flex-direction: column;
+    }
+    .right-text ul li:last-child {
+        display: list-item;
+    }
+    .col-right-bottom {
+        display: none;
+    }
+}
