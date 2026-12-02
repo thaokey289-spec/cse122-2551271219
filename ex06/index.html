@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Các món ngon Hà Nội</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #fbf5e6;
+            font-family: Georgia, "Times New Roman", Times, serif;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .title {
+            color: #e65100;
+            text-align: center;
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .content {
+            display: flex;
+            align-items: flex-start;
+            gap: 40px;
+        }
+
+        .image-box {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .image-box img {
+            max-width: 240px;
+            height: auto;
+        }
+
+        .table-box {
+            flex: 2.2;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        thead tr {
+            background-color: #e65100;
+            color: #ffffff;
+            font-size: 20px;
+        }
+
+        th, td {
+            padding: 12px 20px;
+            border-bottom: 1px solid #e0d8c8;
+        }
+
+        .col-stt, tbody td:first-child {
+            width: 100px;
+            text-align: center;
+        }
+
+        .col-name, tbody td:last-child {
+            text-align: left;
+        }
+
+        tbody tr {
+            font-size: 19px;
+            color: #111111;
+        }
+
+        tbody tr:nth-child(odd) {
+            background-color: #ffffff;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #fbf5ea;
+        }
+
+        @media (max-width: 650px) {
+            .content {
+                flex-direction: column;
+                align-items: center;
+            }
+            .table-box {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="title">Các món ngon Hà Nội</h1>
+        
+        <div class="content">
+            <div class="image-box">
+                <img src="images/Bai06/Bat.gif" alt="Hình minh họa món ăn">
+            </div>
+
+            <div class="table-box">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="col-stt">STT</th>
+                            <th class="col-name">Tên món ăn</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Bánh cuốn Thanh Trì</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Xôi Hà Nội</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Chả cá Lã Vọng</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Cháo Cóc</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Bánh Gai Ninh Giang</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>Bún Thang Hà Nội</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td>Canh Lẳng</td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td>Vịt quay Lạng Sơn</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
