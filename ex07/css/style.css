@@ -1,0 +1,67 @@
+body {
+  background: #ECEFF1;
+  font-family: Arial, sans-serif;
+  margin: 30px 0;
+}
+
+.khung-km {
+  width: 860px;
+  margin: 0 auto;
+  background: #FFFFFF;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+header {
+  background: #C8102E;
+  color: #FFFFFF;
+  padding: 14px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.dai-phu {
+  background: #FBE3E8;
+  color: #C8102E;
+  font-weight: 700;
+  padding: 7px;
+  text-align: center;
+}
+
+.than {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 20px;
+  padding: 20px;
+}
+
+.vach {
+  background: #E0E0E0;
+}
+
+.cot-trai img {
+  float: right;
+  width: 150px;
+  margin: 0 0 8px 12px;
+}
+
+h2 {
+  color: #C8102E;
+  font-size: 16px;
+  margin: 0 0 6px;
+}
+
+h2::before {
+  content: "□ ";
+  font-size: 12px;
+}
+
+ul {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  line-height: 1.6;
+  font-size: 14px;
+}
