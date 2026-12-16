@@ -1,0 +1,17 @@
+### BÀI 6 — Bảng danh sách món ăn
+
+#### 1. `Bai06/.gitignore`
+```gitignore
+# Hệ điều hành
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Trình soạn thảo
+.vscode/
+.idea/
+
+# Video OBS & tệp nén nộp bài Bài 6
+CSE122_2551271219_HoangThiPhuongThao_Bai6.mp4
+*.mp4
+*.mov
