@@ -1,3 +1,10 @@
+:root {
+    --gold-light: #C9A227;
+    --gold-dark: #A8861B;
+    --page-bg: #faf7ef;
+    --text-on-gold: #FFFFFF;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -6,15 +13,15 @@ body {
     font-family: "Times New Roman", serif;
     margin: 0;
     padding: 30px;
-    background: #f5f5f5;
+    background: var(--page-bg);
 }
 
 .banner {
     max-width: 820px;
     margin: auto;
     padding: 28px 36px;
-    background: linear-gradient(160deg, #C9A227, #A8861B);
-    color: #FFFFFF;
+    background: linear-gradient(160deg, var(--gold-light), var(--gold-dark));
+    color: var(--text-on-gold);
     box-shadow: 0 4px 12px rgba(0,0,0,0.2);
     overflow: auto;
 }
@@ -33,6 +40,7 @@ h1 {
 
 .anh-noi {
     width: 260px;
+    height: auto;
     float: right;
     margin: 0 0 14px 18px;
     border: 3px solid rgba(255,255,255,0.85);
