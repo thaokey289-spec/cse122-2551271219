@@ -1,0 +1,17 @@
+### BÀI 5 — Trang công ty hoa tươi
+
+#### 1. `Bai05/.gitignore`
+```gitignore
+# Hệ điều hành
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Trình soạn thảo
+.vscode/
+.idea/
+
+# Video OBS & tệp nén nộp bài Bài 5
+CSE_TLU_2551271219_HoangThiPhuongThao_Bai5.mp4
+*.mp4
+*.mov
