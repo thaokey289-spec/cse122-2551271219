@@ -19,8 +19,8 @@ Sử dụng dải màu chuyển sắc (`linear-gradient`) làm nền trang, tạ
 
 ## Nộp bài & Nghiệm thu
 * **Video giải thích (OBS Studio):** CSE122_2551271219_HoangThiPhuongThao_Bai3.mp4
-* ## Cấu trúc thư mục
-
+## Cấu trúc thư mục
+```text
 Bai03/
 ├── css/
 │   └── style.css          # Tệp định dạng giao diện cho Bài 3
