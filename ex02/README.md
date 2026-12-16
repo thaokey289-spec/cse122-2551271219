@@ -17,4 +17,4 @@ Thực hành kết hợp bố cục văn bản với hình ảnh chèn nổi (`f
   * Ảnh Vạn Lý Trường Thành chèn nổi bên phải (`float: right`), có viền trắng.
 
 ## Nộp bài & Nghiệm thu
-* **Video giải thích (OBS Studio):** CSE_TLU_2551271219_HoangThiPhuongThao_Bai2.mp4
+* **Video giải thích (OBS Studio):** CSE122_2551271219_HoangThiPhuongThao_Bai2.mp4
