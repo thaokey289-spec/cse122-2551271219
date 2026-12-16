@@ -19,3 +19,13 @@ Sử dụng dải màu chuyển sắc (`linear-gradient`) làm nền trang, tạ
 
 ## Nộp bài & Nghiệm thu
 * **Video giải thích (OBS Studio):** CSE122_2551271219_HoangThiPhuongThao_Bai3.mp4
+* ## Cấu trúc thư mục
+
+Bai03/
+├── css/
+│   └── style.css          # Tệp định dạng giao diện cho Bài 3
+├── images/
+│   └── vinh-ha-long.jpg   # Ảnh minh họa Vịnh Hạ Long
+├── bai3.html              # Tệp mã nguồn HTML chính
+├── .gitignore             # Cấu hình loại trừ tệp rác & video OBS
+└── README.md              # Tài liệu mô tả bài tập
