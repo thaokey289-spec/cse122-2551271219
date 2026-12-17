@@ -1,70 +1,78 @@
 :root {
-    --gold-light: #C9A227;
-    --gold-dark: #A8861B;
-    --page-bg: #faf7ef;
-    --text-on-gold: #FFFFFF;
+  --bg-page: #f5f5f5;
+  --grad-start: #C9A227;
+  --grad-end: #A8861B;
+  --text-white: #FFFFFF;
+  --border-img: rgba(255, 255, 255, 0.85);
+  --shadow-text: rgba(0, 0, 0, 0.5);
+  --shadow-box: rgba(0, 0, 0, 0.25);
 }
 
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    font-family: "Times New Roman", serif;
-    margin: 0;
-    padding: 30px;
-    background: var(--page-bg);
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background-color: var(--bg-page);
+  font-family: Arial, sans-serif;
 }
 
 .banner {
-    max-width: 820px;
-    margin: auto;
-    padding: 28px 36px;
-    background: linear-gradient(160deg, var(--gold-light), var(--gold-dark));
-    color: var(--text-on-gold);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-    overflow: auto;
+  width: 100%;
+  max-width: 820px;
+  background: linear-gradient(160deg, var(--grad-start), var(--grad-end));
+  color: var(--text-white);
+  padding: 28px 36px;
+  box-shadow: 0 8px 20px var(--shadow-box);
+  overflow: hidden;
+  border-radius: 6px;
 }
 
-h1 {
-    font-size: 26px;
-    text-align: center;
-    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
-}
-
-.banner p {
-    text-align: justify;
-    line-height: 1.7;
-    font-size: 18px;
+.banner h1 {
+  margin: 0 0 20px;
+  color: var(--text-white);
+  font-size: 26px;
+  text-align: center;
+  text-shadow: 1px 1px 3px var(--shadow-text);
 }
 
 .anh-noi {
-    width: 260px;
-    height: auto;
-    float: right;
-    margin: 0 0 14px 18px;
-    border: 3px solid rgba(255,255,255,0.85);
-    border-radius: 4px;
+  width: 260px;
+  float: right;
+  margin: 0 0 14px 18px;
+  border: 3px solid var(--border-img);
+  border-radius: 4px;
 }
 
-@media (max-width: 600px) {
-    body {
-        padding: 10px;
-    }
+.banner p {
+  margin: 0 0 14px;
+  line-height: 1.6;
+  text-align: justify;
+}
 
-    .banner {
-        padding: 20px;
-    }
+@media (max-width: 768px) {
+  body {
+    padding: 12px;
+  }
 
-    .anh-noi {
-        float: none;
-        display: block;
-        max-width: 100%;
-        height: auto;
-        margin: 0 auto 16px;
-    }
+  .banner {
+    padding: 20px;
+  }
 
-    h1 {
-        font-size: 22px;
-    }
+  .banner h1 {
+    font-size: 22px;
+  }
+
+  .anh-noi {
+    float: none;
+    width: 100%;
+    margin: 0 0 16px 0;
+    display: block;
+  }
 }
