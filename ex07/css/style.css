@@ -1,67 +1,121 @@
+:root {
+  --bg-page: #f5f5f5;
+  --bg-card: #FFFFFF;
+  --primary-red: #C8102E;
+  --sub-bg: #FBE3E8;
+  --text-white: #FFFFFF;
+  --text-color: #333333;
+  --border-color: #e0e0e0;
+  --shadow-color: rgba(0, 0, 0, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-  background: #ECEFF1;
+  margin: 0;
+  padding: 20px;
+  background-color: var(--bg-page);
   font-family: Arial, sans-serif;
-  margin: 30px 0;
+  color: var(--text-color);
+  line-height: 1.6;
 }
 
 .khung-km {
-  width: 860px;
+  width: 100%;
+  max-width: 860px;
   margin: 0 auto;
-  background: #FFFFFF;
-  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+  background-color: var(--bg-card);
+  box-shadow: 0 12px 30px var(--shadow-color);
+  overflow: hidden;
 }
 
 header {
-  background: #C8102E;
-  color: #FFFFFF;
+  background-color: var(--primary-red);
+  color: var(--text-white);
   padding: 14px;
   text-align: center;
 }
 
-header h1 {
+header p {
   margin: 0;
-  font-size: 24px;
+  font-size: 18px;
+  font-weight: bold;
 }
 
 .dai-phu {
-  background: #FBE3E8;
-  color: #C8102E;
+  background-color: var(--sub-bg);
+  color: var(--primary-red);
   font-weight: 700;
-  padding: 7px;
   text-align: center;
+  padding: 10px 14px;
+  font-size: 20px;
 }
 
-.than {
+.noi-dung-2-cot {
   display: grid;
-  grid-template-columns: 1fr 1px 1fr;
-  gap: 20px;
-  padding: 20px;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 20px 24px;
 }
 
-.vach {
-  background: #E0E0E0;
+.cot-trai {
+  border-right: 1px solid var(--border-color);
+  padding-right: 20px;
+  overflow: hidden;
 }
 
-.cot-trai img {
+.anh-sp {
   float: right;
-  width: 150px;
-  margin: 0 0 8px 12px;
+  width: 140px;
+  height: auto;
+  margin: 0 0 10px 12px;
+  display: block;
 }
 
 h2 {
-  color: #C8102E;
+  margin: 10px 0 6px;
+  color: var(--primary-red);
   font-size: 16px;
-  margin: 0 0 6px;
 }
 
 h2::before {
   content: "□ ";
-  font-size: 12px;
+  color: var(--primary-red);
 }
 
-ul {
-  margin: 0 0 16px;
+ul,
+ol {
+  margin: 0 0 12px;
   padding-left: 20px;
-  line-height: 1.6;
-  font-size: 14px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 12px;
+  }
+
+  .noi-dung-2-cot {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .cot-trai {
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    padding-right: 0;
+    padding-bottom: 14px;
+  }
+
+  .anh-sp {
+    float: none;
+    margin: 0 auto 12px;
+    width: 180px;
+  }
 }
