@@ -1,3 +1,13 @@
+:root {
+  --sea-start: #7ec8e3;
+  --sea-end: #0a5c8a;
+  --bg-article: rgba(255, 255, 255, 0.95);
+  --primary-color: #0b3d5c;
+  --text-white: #FFFFFF;
+  --text-color: #333333;
+  --shadow-color: rgba(0, 0, 0, 0.28);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -6,49 +16,83 @@ body {
   margin: 0;
   min-height: 100vh;
   display: flex;
-  align-items: center;
   justify-content: center;
-  background: linear-gradient(180deg, #7ec8e3, #0a5c8a);
-  font-family: Georgia, "Times New Roman", serif;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(180deg, var(--sea-start), var(--sea-end));
+  font-family: Arial, sans-serif;
+  color: var(--text-color);
 }
 
 .bai-viet {
-  width: 820px;
+  width: 100%;
+  max-width: 820px;
+  background-color: var(--bg-article);
   padding: 28px;
-  background: rgba(255, 255, 255, 0.95);
   border-radius: 10px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 12px 32px var(--shadow-color);
 }
 
-h1 {
+.bai-viet h1 {
+  margin: 0 0 18px;
   text-align: center;
-  color: #0b3d5c;
+  color: var(--primary-color);
+  font-size: 26px;
 }
 
 .sapo {
-  background: #0b3d5c;
-  color: #ffffff;
+  background-color: var(--primary-color);
+  color: var(--text-white);
   font-style: italic;
   padding: 14px 18px;
   border-radius: 6px;
+  margin: 0 0 20px;
+  line-height: 1.5;
 }
 
-.than-bai {
+.noi-dung {
+  overflow: hidden;
+}
+
+.anh-noi {
+  width: 260px;
+  float: right;
+  margin: 0 0 12px 18px;
+  border-radius: 6px;
+  display: block;
+}
+
+p.than-bai {
+  margin: 0 0 14px;
+  line-height: 1.65;
   text-align: justify;
 }
 
-.than-bai::first-letter {
-  float: left;
+p.than-bai:first-of-type::first-letter {
+  color: var(--primary-color);
   font-size: 3rem;
   font-weight: bold;
-  color: #0b3d5c;
+  float: left;
   line-height: 0.85;
   padding: 0.1rem 0.4rem 0 0;
 }
 
-img {
-  float: right;
-  width: 300px;
-  margin: 0 0 10px 20px;
-  border-radius: 6px;
+@media (max-width: 768px) {
+  body {
+    padding: 12px;
+  }
+
+  .bai-viet {
+    padding: 18px;
+  }
+
+  .bai-viet h1 {
+    font-size: 22px;
+  }
+
+  .anh-noi {
+    float: none;
+    width: 100%;
+    margin: 0 0 14px 0;
+  }
 }
