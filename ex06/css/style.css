@@ -1,108 +1,89 @@
 :root {
-  --bg-page: #FAF3E0;
-  --primary-orange: #E65100;
-  --header-text: #FFFFFF;
-  --row-odd: #FFFFFF;
+  --primary: #E65100;
+  --bg: #FAF3E0;
+  --surface: #FFFFFF;
   --row-even: #FDF8EF;
-  --border-color: #E0D6C2;
-  --text-color: #333333;
+  --border: #E0D6C2;
+  --text-dark: #1f2937;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  background-color: var(--bg-page);
-  font-family: Arial, sans-serif;
-  color: var(--text-color);
-}
-
-.container {
-  width: 100%;
-  max-width: 780px;
-  padding: 20px;
+  background: var(--bg);
+  color: var(--text-dark);
+  font-family: "Times New Roman", serif;
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 0 16px;
 }
 
 h1 {
-  margin: 0 0 20px;
-  text-align: center;
-  color: var(--primary-orange);
+  color: var(--primary);
   font-size: 26px;
+  text-align: center;
+  margin: 0 0 20px;
 }
 
-.bo-cuc-2-cot {
+.bo-cuc {
   display: grid;
   grid-template-columns: 220px 1fr;
   gap: 24px;
   align-items: start;
 }
 
-.cot-trai img {
-  width: 100%;
+.bo-cuc img {
   display: block;
-}
-
-.bang-mon-an {
   width: 100%;
+  height: auto;
+}
+
+table {
+  width: 100%;
+  background: var(--surface);
   border-collapse: collapse;
-  background-color: var(--row-odd);
-  font-size: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
 }
 
-.bang-mon-an th,
-.bang-mon-an td {
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--border-color);
-  text-align: left;
-}
-
-.bang-mon-an thead th {
-  background-color: var(--primary-orange);
-  color: var(--header-text);
+thead th {
+  background: var(--primary);
+  color: var(--surface);
   font-weight: bold;
+  text-align: left;
+  padding: 9px 12px;
 }
 
-.bang-mon-an th:first-child,
-.bang-mon-an td:first-child {
+th:first-child,
+td:first-child {
   width: 60px;
   text-align: center;
 }
 
-.bang-mon-an tbody tr:nth-child(odd) {
-  background-color: var(--row-odd);
+td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
 }
 
-.bang-mon-an tbody tr:nth-child(even) {
-  background-color: var(--row-even);
+tbody tr:nth-child(odd) {
+  background: var(--surface);
 }
 
-@media (max-width: 768px) {
-  body {
-    padding: 12px;
-  }
+tbody tr:nth-child(even) {
+  background: var(--row-even);
+}
 
-  .container {
-    padding: 12px;
-  }
-
-  h1 {
-    font-size: 22px;
-  }
-
-  .bo-cuc-2-cot {
+@media (max-width: 640px) {
+  .bo-cuc {
     grid-template-columns: 1fr;
     gap: 16px;
   }
 
-  .cot-trai img {
-    max-width: 200px;
+  .bo-cuc img {
+    max-width: 220px;
     margin: 0 auto;
   }
 }
