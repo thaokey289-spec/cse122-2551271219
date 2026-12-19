@@ -1,121 +1,116 @@
 :root {
-  --bg-page: #f5f5f5;
-  --bg-card: #FFFFFF;
-  --primary-red: #C8102E;
-  --sub-bg: #FBE3E8;
-  --text-white: #FFFFFF;
-  --text-color: #333333;
-  --border-color: #e0e0e0;
-  --shadow-color: rgba(0, 0, 0, 0.15);
+  --bg-page: #ECEFF1;
+  --surface: #FFFFFF;
+  --brand-red: #C8102E;
+  --accent-pink: #FBE3E8;
+  --divider: #E0E0E0;
+  --text-main: #1F2937;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  padding: 20px;
-  background-color: var(--bg-page);
+  background: var(--bg-page);
+  color: var(--text-main);
   font-family: Arial, sans-serif;
-  color: var(--text-color);
-  line-height: 1.6;
+  margin: 0;
+  padding: 30px 16px;
 }
 
 .khung-km {
   width: 100%;
   max-width: 860px;
   margin: 0 auto;
-  background-color: var(--bg-card);
-  box-shadow: 0 12px 30px var(--shadow-color);
-  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
 }
 
 header {
-  background-color: var(--primary-red);
-  color: var(--text-white);
+  background: var(--brand-red);
+  color: var(--surface);
   padding: 14px;
   text-align: center;
 }
-
-header p {
+header h1 {
   margin: 0;
-  font-size: 18px;
-  font-weight: bold;
+  font-size: 24px;
 }
 
 .dai-phu {
-  background-color: var(--sub-bg);
-  color: var(--primary-red);
+  margin: 0;
+  background: var(--accent-pink);
+  color: var(--brand-red);
   font-weight: 700;
+  padding: 7px 12px;
   text-align: center;
-  padding: 10px 14px;
-  font-size: 20px;
 }
-
-.noi-dung-2-cot {
+.than {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  padding: 20px 24px;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 20px;
+  padding: 20px;
 }
 
-.cot-trai {
-  border-right: 1px solid var(--border-color);
-  padding-right: 20px;
-  overflow: hidden;
+.vach {
+  background: var(--divider);
 }
 
-.anh-sp {
-  float: right;
-  width: 140px;
-  height: auto;
-  margin: 0 0 10px 12px;
+.cot-trai::after {
+  content: "";
   display: block;
+  clear: both;
+}
+
+.cot-trai img {
+  float: right;
+  width: 150px;
+  height: auto;
+  margin: 0 0 8px 12px;
 }
 
 h2 {
-  margin: 10px 0 6px;
-  color: var(--primary-red);
+  color: var(--brand-red);
   font-size: 16px;
+  margin: 0 0 6px;
 }
 
 h2::before {
   content: "□ ";
-  color: var(--primary-red);
+  font-size: 12px;
 }
 
-ul,
-ol {
-  margin: 0 0 12px;
+ul {
+  margin: 0 0 16px;
   padding-left: 20px;
+  line-height: 1.6;
+  font-size: 14px;
 }
-
-li {
-  margin-bottom: 6px;
+.cot-phai ul:last-child {
+  margin-bottom: 0;
 }
 
 @media (max-width: 768px) {
   body {
-    padding: 12px;
+    padding: 16px 12px;
   }
 
-  .noi-dung-2-cot {
+  .than {
     grid-template-columns: 1fr;
     gap: 16px;
     padding: 16px;
   }
 
-  .cot-trai {
-    border-right: none;
-    border-bottom: 1px solid var(--border-color);
-    padding-right: 0;
-    padding-bottom: 14px;
+  .vach {
+    display: none;
   }
 
-  .anh-sp {
+  .cot-trai img {
     float: none;
+    display: block;
     margin: 0 auto 12px;
-    width: 180px;
   }
 }
