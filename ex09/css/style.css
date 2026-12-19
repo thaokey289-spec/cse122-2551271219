@@ -1,55 +1,64 @@
 :root {
-  --bg-page: #f0f4f8;
-  --primary-blue: #1565C0;
-  --dark-blue: #0d3f7a;
-  --white: #FFFFFF;
-  --text-color: #333333;
-  --border-light: #e3ebf5;
-  --chip-bg: #e8f1fb;
-  --shadow-color: rgba(0, 0, 0, 0.12);
+  --bg-page: #EEF1F7;
+  --surface: #FFFFFF;
+  --text-main: #1F2937;
+  --brand-primary: #1565C0;
+  --brand-dark: #0d3f7a;
+  --border-soft: #e3ebf5;
+  --chip-bg: #E8F0FB;
+  --shadow-card: rgba(0, 0, 0, 0.1);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 body {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  background-color: var(--bg-page);
+  background: var(--bg-page);
+  color: var(--text-main);
   font-family: Arial, sans-serif;
-  color: var(--text-color);
-  line-height: 1.6;
+  margin: 0;
+  padding: 40px 16px;
 }
 
 .the-cv {
-  width: 100%;
-  max-width: 860px;
-  border-radius: 12px;
   display: grid;
   grid-template-columns: 280px 1fr;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  background: var(--surface);
+  border-radius: 12px;
   overflow: hidden;
-  background-color: var(--white);
-  box-shadow: 0 10px 28px var(--shadow-color);
+  box-shadow: 0 6px 20px var(--shadow-card);
 }
 
 .cot-trai {
-  background: linear-gradient(180deg, var(--primary-blue), var(--dark-blue));
-  color: var(--white);
-  padding: 32px 24px;
+  background: linear-gradient(180deg, var(--brand-primary), var(--brand-dark));
+  color: #FFFFFF;
   text-align: center;
+  padding: 40px 24px;
 }
-
 .avatar {
   width: 110px;
   height: 110px;
   margin: 0 auto 16px;
-  background-color: var(--white);
-  color: var(--primary-blue);
+  background: #FFFFFF;
+  color: var(--brand-primary);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -58,103 +67,109 @@ body {
   font-weight: bold;
 }
 
-.ho-ten {
-  margin: 0 0 6px;
+.cot-trai h2 {
+  margin: 0 0 4px;
   font-size: 22px;
 }
 
 .chuc-danh {
-  margin: 0 0 24px;
+  margin: 0 0 28px;
   font-size: 14px;
-  opacity: 0.9;
 }
 
 .lien-he {
+  font-style: normal;
+}
+.cot-trai ul {
   list-style: none;
-  padding: 0;
   margin: 0;
+  padding: 0;
   text-align: left;
   font-size: 14px;
+  line-height: 2;
 }
 
-.lien-he li {
-  margin-bottom: 10px;
-  word-break: break-word;
+.cot-trai a {
+  color: #FFFFFF;
+  text-decoration: none;
 }
 
+.cot-trai a:hover {
+  text-decoration: underline;
+}
 .cot-phai {
-  background-color: var(--white);
   padding: 32px;
-}
-
-.cot-phai section {
-  margin-bottom: 22px;
-}
-
-.cot-phai section:last-child {
-  margin-bottom: 0;
+  font-size: 14px;
+  line-height: 1.7;
 }
 
 .cot-phai h3 {
   margin: 0 0 12px;
   padding-bottom: 6px;
-  color: var(--primary-blue);
-  border-bottom: 2px solid var(--border-light);
-  font-size: 18px;
+  color: var(--brand-primary);
+  border-bottom: 2px solid var(--border-soft);
 }
 
 .cot-phai p {
-  margin: 0;
-  text-align: justify;
+  margin: 0 0 22px;
 }
-
-.danh-sach-ky-nang {
+.ky-nang {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px;
 }
 
-.chip {
-  background-color: var(--chip-bg);
-  color: var(--primary-blue);
-  padding: 6px 14px;
+.ky-nang li {
+  padding: 5px 16px;
+  background: var(--chip-bg);
+  color: var(--brand-primary);
   border-radius: 999px;
-  font-size: 14px;
-  font-weight: bold;
 }
 
-.lien-ket {
+.mang-xa-hoi {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: 8px;
+  align-items: center;
 }
 
-.lien-ket a {
-  color: var(--primary-blue);
+.mang-xa-hoi a {
+  color: var(--brand-primary);
   text-decoration: none;
-  font-weight: bold;
+  font-weight: 600;
 }
 
-.lien-ket a:hover {
+.mang-xa-hoi a:hover {
   text-decoration: underline;
 }
 
-@media (max-width: 768px) {
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-page: #121212;
+    --surface: #1e1e1e;
+    --text-main: #eeeeee;
+    --border-soft: #2e3d52;
+    --chip-bg: #24344d;
+    --shadow-card: rgba(0, 0, 0, 0.45);
+  }
+}
+@media (max-width: 720px) {
   body {
-    padding: 12px;
+    padding: 20px 12px;
   }
 
   .the-cv {
     grid-template-columns: 1fr;
   }
 
-  .cot-trai,
-  .cot-phai {
-    padding: 24px 20px;
+  .cot-trai {
+    padding: 28px 20px;
   }
 
-  .lien-he {
-    text-align: center;
+  .cot-phai {
+    padding: 24px 20px;
   }
 }
