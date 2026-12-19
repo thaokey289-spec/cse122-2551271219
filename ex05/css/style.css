@@ -1,32 +1,36 @@
 :root {
   --bg-page: #ffffff;
-  --title-color: #C2185B;
-  --label-bg: #FFC0CB;
-  --text-color: #333333;
-  --copyright-color: #0000EE;
+  --bg-card: #ffffff;
+  --text-main: #1f2937;
+  --primary-pink: #C2185B;
+  --badge-pink: #FFC0CB;
+  --badge-text: #000000;
+  --copyright-blue: #0000EE;
+  --border-color: #e5e7eb;
 }
-
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  padding: 20px;
+  font-family: "Times New Roman", serif;
+  margin: 20px auto;
+  padding: 0 16px;
   background-color: var(--bg-page);
-  font-family: Georgia, "Times New Roman", serif;
-  color: var(--text-color);
-  line-height: 1.7;
+  color: var(--text-main);
 }
 
-.container {
-  max-width: 780px;
+.khung-trang {
+  max-width: 800px;
   margin: 0 auto;
+  background-color: var(--bg-card);
 }
 
-h1 {
-  color: var(--title-color);
-  font-size: 26px;
+header h1 {
+  color: var(--primary-pink);
+  font-size: 2.6rem;
   text-align: center;
   margin: 0 0 22px;
 }
@@ -38,51 +42,76 @@ h1 {
   align-items: start;
 }
 
-.cot-trai img {
-  width: 100%;
+.cot-anh {
+  margin: 0;
+}
+
+.cot-anh img {
   display: block;
+  width: 100%;
+  height: auto;
 }
 
 .nhan-muc {
   display: inline-block;
-  background-color: var(--label-bg);
-  font-size: 16px;
-  padding: 3px 10px;
-  margin: 10px 0 8px;
+  background: var(--badge-pink);
+  color: var(--badge-text);
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 4px 10px;
+  margin: 0;
 }
 
-ul {
-  margin: 4px 0 14px;
-  padding-left: 24px;
+.ds-vuong,
+.ds-tron {
+  line-height: 1.9;
+  margin: 8px 0 18px;
+  padding-left: 22px;
 }
 
-.list-square {
+.ds-vuong {
   list-style-type: square;
 }
 
-.list-circle {
+.ds-tron {
   list-style-type: circle;
 }
 
-.copyright {
-  color: var(--copyright-color);
+.ban-quyen {
+  color: var(--copyright-blue);
   text-decoration: underline;
   text-align: center;
-  margin-top: 18px;
+  margin: 16px 0 0;
 }
 
-@media (max-width: 768px) {
-  body {
-    padding: 14px;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-page: #111827;
+    --bg-card: #1f2937;
+    --text-main: #f3f4f6;
+    --badge-text: #111827;
+    --copyright-blue: #93c5fd;
   }
 
+  .khung-trang {
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+  }
+}
+
+@media (max-width: 640px) {
   .bo-cuc-2-cot {
     grid-template-columns: 1fr;
     gap: 16px;
   }
 
-  .cot-trai img {
+  .cot-anh img {
     max-width: 220px;
     margin: 0 auto;
+  }
+
+  header h1 {
+    font-size: 2rem;
   }
 }
