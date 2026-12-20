@@ -1,0 +1,33 @@
+### 2. File `.gitignore`
+
+```gitignore
+# Hệ điều hành
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+Desktop.ini
+
+# Trình soạn thảo / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Tệp tạm và log
+*.log
+*.tmp
+*.bak
+
+# Video quay màn hình OBS / media nặng
+*.mp4
+*.mkv
+*.mov
+*.flv
+*.avi
+*.webm
+
+# Phụ thuộc nếu có mở rộng
+node_modules/
