@@ -1,0 +1,108 @@
+:root {
+  --bg-page: #0f172a;
+  --bg-calc: #111827;
+  --bg-screen: #022c22;
+  --text-screen: #4ade80;
+  --text-white: #FFFFFF;
+  --btn-num: #25313f;
+  --btn-op: #0d6efd;
+  --btn-clear: #dc2626;
+  --btn-eq: #16a34a;
+  --shadow-calc: rgba(0, 0, 0, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background-color: var(--bg-page);
+  font-family: Arial, sans-serif;
+}
+
+.may-tinh {
+  width: 320px;
+  max-width: 100%;
+  background-color: var(--bg-calc);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 20px 50px var(--shadow-calc);
+}
+
+.man-hinh {
+  background-color: var(--bg-screen);
+  color: var(--text-screen);
+  font-family: monospace;
+  text-align: right;
+  padding: 14px 16px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  min-height: 88px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  word-break: break-all;
+}
+
+.phep-tinh {
+  font-size: 15px;
+  opacity: 0.85;
+  min-height: 20px;
+}
+
+.ket-qua {
+  font-size: 34px;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.ban-phim {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.nut {
+  border: none;
+  border-radius: 10px;
+  padding: 16px 0;
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--text-white);
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.nut:hover {
+  opacity: 0.9;
+}
+
+.nut:active {
+  transform: scale(0.96);
+}
+
+.nut-so {
+  background-color: var(--btn-num);
+}
+
+.nut-phep {
+  background-color: var(--btn-op);
+}
+
+.nut-xoa {
+  background-color: var(--btn-clear);
+}
+
+.nut-bang {
+  background-color: var(--btn-eq);
+}
+
+.nut-0 {
+  grid-column: span 2;
+}
