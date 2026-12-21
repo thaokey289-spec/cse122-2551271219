@@ -1,6 +1,4 @@
-### 2. File `.gitignore`
-```gitignore
-# Hệ điều hành (macOS / Windows)
+# Hệ điều hành
 .DS_Store
 .AppleDouble
 .LSOverride
@@ -17,16 +15,14 @@ Desktop.ini
 
 # Tệp tạm và log
 *.log
-npm-debug.log*
 *.tmp
 *.bak
 
-# Tệp video quay màn hình OBS (tránh đẩy file dung lượng lớn lên GitHub)
+# Video quay màn hình OBS / media nặng
+CSE122_2551271219_HoangThiPhuongThao_Bai12.mp4
 *.mp4
 *.mkv
 *.mov
 *.flv
 *.avi
-
-# Thư mục phụ thuộc nếu mở rộng dự án sau này
-node_modules/
+*.webm
