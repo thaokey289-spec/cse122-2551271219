@@ -1,0 +1,142 @@
+:root {
+  --bg-page: #fff7ed;
+  --bg-form: #ffffff;
+  --border-form: #fed7aa;
+  --bg-input: #ffffff;
+  --border-input: #cbd5e1;
+  --err-border: #dc2626;
+  --err-bg: #fef2f2;
+  --ok-border: #16a34a;
+  --ok-bg: #ffffff;
+  --btn-bg: #c2410c;
+  --btn-hover: #9a3412;
+  --text-white: #ffffff;
+  --text-dark: #1f2937;
+  --text-muted: #64748b;
+  --shadow-color: rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background-color: var(--bg-page);
+  font-family: Arial, sans-serif;
+  color: var(--text-dark);
+}
+
+.the-dk {
+  width: 100%;
+  max-width: 560px;
+  background-color: var(--bg-form);
+  border: 1px solid var(--border-form);
+  border-radius: 12px;
+  padding: 24px 28px;
+  box-shadow: 0 10px 26px var(--shadow-color);
+}
+
+.the-dk h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  color: var(--text-dark);
+}
+
+.mo-ta {
+  margin: 0 0 20px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.nhom-truong {
+  margin-bottom: 16px;
+}
+
+.nhom-truong label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.nhom-truong input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-input);
+  border-radius: 6px;
+  background-color: var(--bg-input);
+  font-size: 14px;
+  color: var(--text-dark);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.nhom-truong input:focus {
+  outline: none;
+}
+
+.nhom-truong input.loi {
+  border: 2px solid var(--err-border);
+  background-color: var(--err-bg);
+}
+
+.nhom-truong input.ok {
+  border: 2px solid var(--ok-border);
+  background-color: var(--ok-bg);
+}
+
+.tb {
+  margin-top: 5px;
+  font-size: 13px;
+  min-height: 18px;
+}
+
+.tb.loi,
+.tb-loi {
+  color: var(--err-border);
+  font-weight: 500;
+}
+
+.tb.ok,
+.tb-ok {
+  color: var(--ok-border);
+  font-weight: 500;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 12px 16px;
+  margin-top: 6px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--btn-bg);
+  color: var(--text-white);
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-submit:hover {
+  background-color: var(--btn-hover);
+}
+
+.thong-bao-chung {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+  min-height: 20px;
+}
+
+.thong-bao-chung.loi {
+  color: var(--err-border);
+}
+
+.thong-bao-chung.ok {
+  color: var(--ok-border);
+}
