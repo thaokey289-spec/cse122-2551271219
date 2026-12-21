@@ -1,0 +1,28 @@
+# Hệ điều hành
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+Desktop.ini
+
+# Trình soạn thảo / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Tệp tạm và log
+*.log
+*.tmp
+*.bak
+
+# Video quay màn hình OBS / media nặng
+CSE122_2551271219_HoangThiPhuongThao_Bai22.mp4
+*.mp4
+*.mkv
+*.mov
+*.flv
+*.avi
+*.webm
