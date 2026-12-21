@@ -1,0 +1,110 @@
+:root {
+  --bg-page: #ffffff;
+  --text-title: #111827;
+  --text-subtitle: #6b7280;
+  --text-overlay: #ffffff;
+  --overlay-start: rgba(0, 0, 0, 0);
+  --overlay-end: rgba(0, 0, 0, 0.72);
+  --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  --card-shadow-hover: 0 10px 22px rgba(0, 0, 0, 0.2);
+  --card-radius: 12px;
+  --img-height: 180px;
+  --grid-gap: 16px;
+  --zoom-scale: 1.12;
+  --transition-speed: 0.35s;
+  --container-width: 960px;
+  --font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-page);
+  color: var(--text-title);
+  padding: 36px 20px;
+  min-height: 100vh;
+}
+
+.khung-trang {
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+.tieu-de {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.tieu-de h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-title);
+  margin-bottom: 8px;
+}
+
+.tieu-de p {
+  font-size: 14px;
+  color: var(--text-subtitle);
+}
+
+.luoi-anh {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--grid-gap);
+}
+
+.o-anh {
+  position: relative;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  transition: box-shadow var(--transition-speed) ease;
+  background-color: #e5e7eb;
+}
+
+.o-anh:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+
+.o-anh img {
+  width: 100%;
+  height: var(--img-height);
+  object-fit: cover;
+  display: block;
+  transition: transform var(--transition-speed) ease;
+}
+
+.o-anh:hover img {
+  transform: scale(var(--zoom-scale));
+}
+
+.lop-phu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 14px 12px;
+  background: linear-gradient(to bottom, var(--overlay-start), var(--overlay-end));
+  color: var(--text-overlay);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .luoi-anh {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .luoi-anh {
+    grid-template-columns: 1fr;
+  }
+}
