@@ -13,13 +13,6 @@
   --bg-qc: #F7F7F7;
   --bg-footer: #F1F1F1;
   --border-light: #DDDDDD;
-  --frame-width: 1000px;
-  --frame-min-height: 750px;
-  --banner-height: 92px;
-  --footer-height: 40px;
-  --menu-width: 200px;
-  --qc-width: 160px;
-  --font-family: Arial, Helvetica, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -46,7 +39,7 @@
 }
 
 body {
-  font-family: var(--font-family);
+  font-family: Arial, Helvetica, sans-serif;
   background-color: var(--bg-page);
   background-image: url('../images/Nen6.GIF');
   background-repeat: repeat;
@@ -60,11 +53,11 @@ body {
 
 .portal-container {
   width: 100%;
-  max-width: var(--frame-width);
-  min-height: var(--frame-min-height);
+  max-width: 1000px;
+  min-height: 750px;
   display: grid;
-  grid-template-columns: var(--menu-width) minmax(0, 1fr) var(--qc-width);
-  grid-template-rows: var(--banner-height) minmax(0, 1fr) var(--footer-height);
+  grid-template-columns: 200px minmax(0, 1fr) 160px;
+  grid-template-rows: 92px minmax(0, 1fr) 40px;
   grid-template-areas:
     "banner banner banner"
     "menu main qc"

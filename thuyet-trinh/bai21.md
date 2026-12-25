@@ -19,22 +19,21 @@ Bài 21 là trang cổng thông tin 5 vùng: banner trên, menu dọc trái, n�
 
 ## CSS (giải thích kỹ)
 
-Biến màu + biến kích thước:
+Biến màu trong `:root`:
 
 ```css
 :root {
   --banner-red: #C62828;
   --menu-red-start: #C62828; --menu-red-end: #8E0000;
+  --text-light: #FFFFFF; --text-dark: #111111;
   --title-red: #C62828; --link-orange: #D84315; --active-yellow: #FFF176;
   --submenu-bg: #FFE082;
-  --bg-main: #FFFFFF; --bg-qc: #F7F7F7; --bg-footer: #F1F1F1;
-  --frame-width: 1000px; --frame-min-height: 750px;
-  --banner-height: 92px; --footer-height: 40px;
-  --menu-width: 200px; --qc-width: 160px;
+  --bg-page: #E9ECEF; --bg-main: #FFFFFF; --bg-qc: #F7F7F7; --bg-footer: #F1F1F1;
+  --border-light: #DDDDDD;
 }
 ```
 
-Điểm mới ở bài này: không chỉ màu, em còn đưa **kích thước bố cục** vào biến (`--banner-height`, `--menu-width`, `--qc-width`...) để một chỗ sửa là cả grid đổi theo. Dark mode ở cuối phần đầu file ghi đè biến màu trong `@media (prefers-color-scheme: dark)` và tắt ảnh nền họa tiết của trang.
+Ở bài này em chỉ đưa **màu** vào biến trong `:root`, còn kích thước bố cục (1000px, 750px, 200px, 160px, 92px, 40px) và font chữ khai báo trực tiếp trong từng rule cho gọn. Dark mode ở cuối phần đầu file ghi đè biến màu trong `@media (prefers-color-scheme: dark)` và tắt ảnh nền họa tiết của trang.
 
 Ngoài khung:
 
@@ -59,11 +58,11 @@ Khung portal — phần quan trọng nhất:
 ```css
 .portal-container {
   width: 100%;
-  max-width: var(--frame-width);
-  min-height: var(--frame-min-height);        /* 750px */
+  max-width: 1000px;
+  min-height: 750px;
   display: grid;
-  grid-template-columns: var(--menu-width) minmax(0, 1fr) var(--qc-width);
-  grid-template-rows: var(--banner-height) minmax(0, 1fr) var(--footer-height);
+  grid-template-columns: 200px minmax(0, 1fr) 160px;
+  grid-template-rows: 92px minmax(0, 1fr) 40px;
   grid-template-areas:
     "banner banner banner"
     "menu   main   qc"
@@ -75,7 +74,7 @@ Khung portal — phần quan trọng nhất:
 }
 ```
 
-- **`min-height: 750px`** thay vì `aspect-ratio: 4/3` cố định: khung tối thiểu cao 750px (bằng 4:3 khi rộng 1000px), nhưng nội dung dài hơn thì khung được phép cao lên — tránh phải cuộn lồng trong từng ô trên màn hình thấp.
+- **`min-height: 750px`** thay vì `aspect-ratio` cố định: khung tối thiểu cao 750px (bằng 4:3 khi rộng 1000px), nhưng nội dung dài hơn thì khung được phép cao lên — tránh phải cuộn lồng trong từng ô trên màn hình thấp.
 - **Cột:** `200px | minmax(0, 1fr) | 160px`. Hàng: `92px | minmax(0, 1fr) | 40px`. `minmax(0, 1fr)` thay vì `1fr` để ô co giãn **không bị nội dung đẩy phình** (bản chất `1fr` có min-content, còn `minmax(0, 1fr)` cho phép co về 0).
 - **`grid-template-areas`** vẽ sơ đồ bằng chữ: hàng 1 banner trải 3 cột; hàng 2 `menu main qc`; hàng 3 footer trải 3 cột. Mỗi khối con chỉ cần khai báo `grid-area: banner` / `menu` / `main` / `qc` / `footer` là tự vào đúng chỗ — không phải đếm cột dòng như `grid-column: 1 / 2`.
 - `overflow: hidden` cắt mọi thứ theo khung.
@@ -196,4 +195,4 @@ Mọi nút bấm đều có phản hồi: liên kết con báo "Đang mở bài 
 
 ## Chốt
 
-Bài 21 trọng tâm là **Grid areas + biến kích thước**, `background-image` nhiều lớp, ẩn/hiện section bằng thuộc tính `hidden` theo `dataset.page` (không dùng `innerHTML`), hộp vàng `#FFE082` cho menu con và toast thông báo đầy đủ. Cảm ơn mọi người.
+Bài 21 trọng tâm là **Grid areas**, biến màu trong `:root`, `background-image` nhiều lớp, ẩn/hiện section bằng thuộc tính `hidden` theo `dataset.page` (không dùng `innerHTML`), hộp vàng `#FFE082` cho menu con và toast thông báo đầy đủ. Cảm ơn mọi người.

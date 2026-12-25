@@ -26,8 +26,9 @@ Bài tập thực hành thuộc học phần **Lập trình Web cơ bản (CSE12
 
 **Giao diện (`css/style.css`)**
 
-- Kích thước và màu được khai báo bằng biến CSS (`--menu-width`, `--qc-width`, `--banner-height`, `--footer-height`, `--frame-width`, `--frame-min-height`, `--submenu-bg`).
+- Chỉ **màu** được khai báo bằng biến CSS trong `:root` (`--banner-red`, `--menu-red-start`, `--menu-red-end`, `--text-light`, `--text-dark`, `--title-red`, `--link-orange`, `--active-yellow`, `--submenu-bg`, `--bg-page`, `--bg-main`, `--bg-qc`, `--bg-footer`, `--border-light`); kích thước bố cục dùng giá trị trực tiếp trong từng rule.
 - `.portal-container` dùng CSS Grid với `grid-template-areas`:
+  - cột `200px | minmax(0, 1fr) | 160px`, hàng `92px | minmax(0, 1fr) | 40px`;
   - hàng 1: `banner banner banner`
   - hàng 2: `menu main qc`
   - hàng 3: `footer footer footer`
@@ -48,7 +49,7 @@ Bài tập thực hành thuộc học phần **Lập trình Web cơ bản (CSE12
 ## Công nghệ sử dụng
 
 - HTML5 (thẻ ngữ nghĩa `header`, `nav`, `main`, `aside`, `footer`, thuộc tính `hidden`, ARIA `aria-live`)
-- CSS3 (CSS Grid Areas, biến CSS, gradient, ảnh nền lặp, dark mode, responsive)
+- CSS3 (CSS Grid Areas, biến màu CSS, gradient, ảnh nền lặp, dark mode, responsive)
 - JavaScript (sự kiện DOM, ẩn/hiện section, thông báo toast)
 - Git & GitHub
 - OBS Studio
