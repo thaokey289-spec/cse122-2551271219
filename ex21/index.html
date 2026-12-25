@@ -9,7 +9,7 @@
 <body>
   <div class="portal-container">
     <header class="banner">
-      <img src="images/logott.gif" alt="Logo Trung tâm Tin học" class="logo" width="58" height="58">
+      <img src="images/LogoTT.gif" alt="Logo Trung tâm Tin học" class="logo" width="58" height="58">
       <h1 class="banner-title">Hệ thống bài tập Lập trình Web</h1>
     </header>
 
@@ -23,32 +23,49 @@
     </nav>
 
     <main class="main-content" id="main-content">
-      <section class="content-section" aria-labelledby="section-heading">
-        <h2 class="section-title" id="section-heading">Bài tập HTML cơ bản</h2>
-        <nav class="sub-links" aria-label="Liên kết bài tập con">
-          <ul>
-            <li><a href="#">Đảo chuỗi</a></li>
-            <li><a href="#">Phân tích chuỗi</a></li>
-            <li><a href="#">Tìm và thay thế</a></li>
-          </ul>
-        </nav>
+      <section class="content-section" data-page="html" aria-labelledby="section-heading-html">
+        <h2 class="section-title" id="section-heading-html">Bài tập HTML cơ bản</h2>
+        <div class="sub-links-box">
+          <nav class="sub-links" aria-label="Liên kết bài tập con">
+            <ul>
+              <li><a href="#dao-chuoi">Đảo chuỗi</a></li>
+              <li><a href="#phan-tich-chuoi">Phân tích chuỗi</a></li>
+              <li><a href="#tim-va-thay-the">Tìm và thay thế</a></li>
+            </ul>
+          </nav>
+        </div>
         <p class="intro-text">Thiết kế trang web có nội dung như sau:</p>
         <div class="center-box">
           <p class="org-name">Trung Tâm Tin học – ĐH KHTN</p>
           <p class="welcome-text">Chào mừng các bạn đến với ngôn ngữ HTML</p>
         </div>
       </section>
+
+      <section class="content-section" data-page="js" aria-labelledby="section-heading-js" hidden>
+        <h2 class="section-title" id="section-heading-js">Ngôn ngữ JavaScript</h2>
+        <p class="intro-text">Tổng hợp bài tập biến, hàm, điều kiện, vòng lặp và xử lý sự kiện DOM.</p>
+      </section>
+
+      <section class="content-section" data-page="js-obj" aria-labelledby="section-heading-js-obj" hidden>
+        <h2 class="section-title" id="section-heading-js-obj">Các đối tượng trong JavaScript</h2>
+        <p class="intro-text">Thực hành với String, Math, Date, Array, Object và thao tác dữ liệu.</p>
+      </section>
+
+      <section class="content-section" data-page="css" aria-labelledby="section-heading-css" hidden>
+        <h2 class="section-title" id="section-heading-css">CSS và bố cục hiện đại</h2>
+        <p class="intro-text">Bố cục CSS Grid Areas, biến :root, dark mode, min-height và responsive @media.</p>
+      </section>
     </main>
 
     <aside class="qc" aria-label="Khu vực quảng cáo">
-      <a href="#" class="ad-item">
-        <img src="images/qcao01.gif" alt="Quảng cáo 1" width="136" height="102">
+      <button type="button" class="ad-item" data-ad="Quảng cáo 1">
+        <img src="images/Qcao01.gif" alt="Quảng cáo 1" width="136" height="102">
         <span>Quảng cáo 1</span>
-      </a>
-      <a href="#" class="ad-item">
-        <img src="images/qcao02.gif" alt="Quảng cáo 2" width="136" height="102">
+      </button>
+      <button type="button" class="ad-item" data-ad="Quảng cáo 2">
+        <img src="images/Qcao02.gif" alt="Quảng cáo 2" width="136" height="102">
         <span>Quảng cáo 2</span>
-      </a>
+      </button>
     </aside>
 
     <footer class="site-footer">
@@ -56,6 +73,8 @@
     </footer>
   </div>
 
-  <script src="js/script.js"></script>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/script.js" defer></script>
 </body>
 </html>
