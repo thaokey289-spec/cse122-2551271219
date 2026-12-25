@@ -4,6 +4,7 @@
   --bg-screen: #022c22;
   --text-screen: #4ade80;
   --text-white: #FFFFFF;
+  --text-error: #fca5a5;
   --btn-num: #25313f;
   --btn-op: #0d6efd;
   --btn-clear: #dc2626;
@@ -62,6 +63,12 @@ body {
   line-height: 1.2;
 }
 
+.ket-qua.loi {
+  color: var(--text-error);
+  font-size: 18px;
+  line-height: 1.4;
+}
+
 .ban-phim {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -101,8 +108,4 @@ body {
 
 .nut-bang {
   background-color: var(--btn-eq);
-}
-
-.nut-0 {
-  grid-column: span 2;
 }

@@ -20,14 +20,78 @@ function hienThiBieuThuc(str) {
 }
 
 function tinhAnToan(expr) {
-  if (!/^[0-9+\-*/().\s]+$/.test(expr)) {
+  const s = expr.replace(/\s+/g, "");
+  if (!s) throw new Error("Biểu thức trống");
+  if (!/^[0-9+\-*/().%]+$/.test(s)) {
     throw new Error("Biểu thức không hợp lệ");
   }
-  const fn = new Function("return (" + expr + ")");
-  const kq = fn();
-  if (typeof kq !== "number" || !isFinite(kq)) {
-    throw new Error("Lỗi phép tính");
+  if (/[+\-*/]$/.test(s) || s.endsWith("(")) {
+    throw new Error("Biểu thức chưa hoàn chỉnh");
   }
+
+  let i = 0;
+
+  function docBieuThuc() {
+    let giaTri = docSoHang();
+    while (s[i] === "+" || s[i] === "-") {
+      const phep = s[i++];
+      const phai = docSoHang();
+      giaTri = phep === "+" ? giaTri + phai : giaTri - phai;
+    }
+    return giaTri;
+  }
+
+  function docSoHang() {
+    let giaTri = docThuaSo();
+    while (s[i] === "*" || s[i] === "/") {
+      const phep = s[i++];
+      const phai = docThuaSo();
+      if (phep === "/") {
+        if (phai === 0) throw new Error("Không thể chia cho 0");
+        giaTri /= phai;
+      } else {
+        giaTri *= phai;
+      }
+    }
+    return giaTri;
+  }
+
+  function docThuaSo() {
+    if (s[i] === "+") {
+      i++;
+      return docThuaSo();
+    }
+    if (s[i] === "-") {
+      i++;
+      return -docThuaSo();
+    }
+    let giaTri = docNguyenTo();
+    if (s[i] === "%") {
+      i++;
+      giaTri /= 100;
+    }
+    return giaTri;
+  }
+
+  function docNguyenTo() {
+    if (s[i] === "(") {
+      i++;
+      const giaTri = docBieuThuc();
+      if (s[i] !== ")") throw new Error("Thiếu dấu đóng ngoặc");
+      i++;
+      return giaTri;
+    }
+    const batDau = i;
+    while (i < s.length && /[0-9.]/.test(s[i])) i++;
+    if (batDau === i) throw new Error("Biểu thức không hợp lệ");
+    const so = Number(s.slice(batDau, i));
+    if (Number.isNaN(so)) throw new Error("Biểu thức không hợp lệ");
+    return so;
+  }
+
+  const kq = docBieuThuc();
+  if (i < s.length) throw new Error("Biểu thức không hợp lệ");
+  if (!isFinite(kq)) throw new Error("Lỗi phép tính");
   return Number.isInteger(kq) ? kq : parseFloat(kq.toFixed(6));
 }
 
