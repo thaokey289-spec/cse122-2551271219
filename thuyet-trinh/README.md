@@ -33,4 +33,3 @@ Mỗi file là kịch bản thuyết trình **ngắn gọn 3–5 phút** cho m�
 
 - `ex08`: tên file ảnh thực tế không khớp `src` trong HTML.
 - `ex12`: `style.css` tham chiếu `../images/Nen.gif` không tồn tại.
-- `ex21`: HTML/CSS tham chiếu ảnh chữ thường (`logott.gif`, `nen_banner.jpg`, `qcao01.gif`, `qcao02.gif`) trong khi file thực tế là `LogoTT.gif`, `Nen_banner.jpg`, `Qcao01.gif`, `Qcao02.gif` (Linux phân biệt hoa/thường).

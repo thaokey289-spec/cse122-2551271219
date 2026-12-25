@@ -107,7 +107,6 @@ Một số bài có sẵn từ trước còn lệch tên file giữa mã nguồn
 - `ex04`: file `.gitignore` hiện đặt tên là `gitignore` (thiếu dấu chấm).
 - `ex08`: `index.html` tham chiếu `ai-1.jpg`, `cai-gi-1.jpg`, `o-dau-1.jpg`, `du-lich-1.jpg` nhưng thư mục `images/` chứa tên file khác (`Am_thuc.jpg`, `Nhac_dan_ca.jpg`, ...).
 - `ex12`: `css/style.css` tham chiếu `../images/Nen.gif` nhưng thư mục `images/` không tồn tại.
-- `ex21`: HTML/CSS tham chiếu ảnh chữ thường (`logott.gif`, `nen_banner.jpg`, `qcao01.gif`, `qcao02.gif`) trong khi file thực tế viết hoa (`LogoTT.gif`, `Nen_banner.jpg`, `Qcao01.gif`, `Qcao02.gif`) — Linux phân biệt hoa/thường.
 
 ## Công cụ sử dụng
 
