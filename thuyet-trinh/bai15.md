@@ -2,34 +2,33 @@
 
 ## Mở đầu
 
-Bài 15 là máy tính bỏ túi: màn hình xanh đen hiển thị biểu thức và kết quả, bàn phím 19 nút dạng lưới 4 cột. JS bắt sự kiện các nút, ghép biểu thức và tính **an toàn** bằng bộ lọc ký tự trước khi dùng `new Function`.
+Bài 15 là máy tính bỏ túi: màn hình xanh đen hiển thị biểu thức và kết quả, bàn phím 20 nút dạng lưới 4 cột (có thêm nút `%`). JS bắt sự kiện chuột và bàn phím vật lý, ghép biểu thức rồi tính bằng bộ phân tích biểu thức tự viết (không dùng `new Function` hay `eval`), kèm thông báo lỗi cụ thể và giao diện responsive cho màn hình 320px.
 
 ## HTML
 
 ```html
-<div class="may-tinh">
-  <div class="man-hinh">
-    <div class="phep-tinh" id="phep-tinh">12 + 8 × 3</div>
-    <div class="ket-qua" id="ket-qua">36</div>
-  </div>
-  <div class="ban-phim">
-    <button type="button" class="nut nut-xoa" data-action="clear">C</button>
-    <button type="button" class="nut nut-phep" data-value="(">(</button>
+<main class="may-tinh">
+  <section class="man-hinh" aria-live="polite" aria-label="Màn hình máy tính">
+    <div class="phep-tinh" id="phep-tinh"></div>
+    <div class="ket-qua" id="ket-qua">0</div>
+  </section>
+  <div class="ban-phim" role="group" aria-label="Bàn phím máy tính">
+    <button type="button" class="nut nut-xoa" data-action="clear" aria-label="Xoá">C</button>
+    <button type="button" class="nut nut-phep" data-value="(" aria-label="Mở ngoặc">(</button>
     ...
-    <button type="button" class="nut nut-so" data-value="7">7</button>
-    ...
-    <button type="button" class="nut nut-so nut-0" data-value="0">0</button>
-    <button type="button" class="nut nut-so" data-value=".">.</button>
-    <button type="button" class="nut nut-bang" data-action="equals">=</button>
+    <button type="button" class="nut nut-phep" data-value="%" aria-label="Phần trăm">%</button>
+    <button type="button" class="nut nut-so" data-value="0">0</button>
+    <button type="button" class="nut nut-so" data-value="." aria-label="Dấu chấm">.</button>
+    <button type="button" class="nut nut-bang" data-action="equals" aria-label="Bằng">=</button>
   </div>
-</div>
+</main>
 ```
 
-Điểm đáng chú ý: mỗi nút mang **`data-*`** để JS biết nút đó làm gì:
-- Nút số/toán tử có `data-value="7"`, `data-value="*"`... (giá trị thật đưa vào biểu thức).
-- Nút C có `data-action="clear"`, nút = có `data-action="equals"`.
-- Nhãn hiển thị có thể khác giá trị: nút `×` có `data-value="*"`, nút `÷` có `data-value="/"` để biểu thức dùng phép toán JS hợp lệ.
-- Nút 0 có thêm class `nut-0`.
+Điểm đáng chú ý:
+- Dùng thẻ semantic `<main>`, `<section>`; màn hình có `aria-live="polite"` để trình đọc màn hình thông báo khi kết quả thay đổi; các nút phép tính có `aria-label` tiếng Việt.
+- Mỗi nút mang **`data-*`** để JS biết nút đó làm gì: `data-value="7"`, `data-value="%"`, `data-value="*"`... hoặc `data-action="clear"` / `data-action="equals"`.
+- Nhãn hiển thị có thể khác giá trị: nút `×` có `data-value="*"`, nút `÷` có `data-value="/"`.
+- Trạng thái ban đầu là biểu thức rỗng và kết quả `0`, khớp với biến `bieuThuc = ""` trong JS.
 
 ## CSS (giải thích kỹ)
 
@@ -55,14 +54,12 @@ body {
 }
 ```
 
-Nền trang xanh đen, máy tính rộng 320px bo góc 16px, viền đệm 18px, bóng đổ lớn cho cảm giác nổi.
-
 Màn hình:
 
 ```css
 .man-hinh {
-  background-color: var(--bg-screen); /* #022c22 */
-  color: var(--text-screen); /* #4ade80 */
+  background-color: var(--bg-screen);
+  color: var(--text-screen);
   font-family: monospace;
   text-align: right;
   padding: 14px 16px;
@@ -76,13 +73,14 @@ Màn hình:
 }
 .phep-tinh { font-size: 15px; opacity: 0.85; min-height: 20px; }
 .ket-qua   { font-size: 34px; font-weight: bold; line-height: 1.2; }
+.ket-qua.loi { color: var(--text-error); font-size: 18px; line-height: 1.4; }
 ```
 
-- Màn hình nền xanh rất đậm `#022c22`, chữ xanh lá sáng `#4ade80`, font `monospace` cho ra chất máy tính; nội dung căn phải.
-- **`display: flex; flex-direction: column; justify-content: space-between`** đẩy dòng biểu thức (nhỏ) lên trên và dòng kết quả (lớn) xuống đáy màn hình; `min-height: 88px` giữ màn hình luôn đủ cao dù chưa có nội dung.
-- **`word-break: break-all`**: nếu biểu thức dài quá, chữ được phép xuống dòng bất kỳ đâu để không tràn ra ngoài màn hình.
+- **`display: flex; flex-direction: column; justify-content: space-between`** đẩy dòng biểu thức (nhỏ) lên trên và dòng kết quả (lớn) xuống đáy màn hình.
+- **`word-break: break-all`** cho phép biểu thức dài xuống dòng thay vì tràn màn hình.
+- `.ket-qua.loi` giúp thông báo lỗi dài (vd. "Không thể chia cho 0") hiển thị gọn với màu đỏ nhạt.
 
-Bàn phím — lưới 4 cột:
+Bàn phím — lưới 4 cột, 5 hàng:
 
 ```css
 .ban-phim {
@@ -102,35 +100,45 @@ Bàn phím — lưới 4 cột:
 }
 .nut:hover  { opacity: 0.9; }
 .nut:active { transform: scale(0.96); }
+.nut:focus-visible { outline: 2px solid var(--text-white); outline-offset: 2px; }
 ```
 
-- Các nút tự động xếp thành 4 cột nhờ `repeat(4, 1fr)`; `gap: 10px`.
-- Màu theo loại: `.nut-so` xám đậm `#25313f`, `.nut-phep` xanh dương `#0d6efd`, `.nut-xoa` đỏ `#dc2626`, `.nut-bang` xanh lá `#16a34a`.
-- `transition` chuẩn bị cho 2 trạng thái: hover giảm nhẹ opacity; **`:active`** (lúc đang bấm giữ) `scale(0.96)` thu nút nhỏ lại 4% tạo phản hồi như nút cơ thật. Thời gian transition rất ngắn (0.15s và 0.1s) để cảm giác bấm dứt khoát.
+- 20 nút xếp gọn thành 4 cột × 5 hàng, thêm nút `%` ở hàng cuối; không còn class `.nut-0` trải 2 cột.
+- Màu theo loại: `.nut-so` xám đậm, `.nut-phep` xanh dương, `.nut-xoa` đỏ, `.nut-bang` xanh lá.
+- **`:active`** `scale(0.96)` tạo phản hồi khi bấm; **`:focus-visible`** hiện viền rõ khi dùng bàn phím.
 
-Nút 0 trải 2 cột:
+Responsive cho màn hình nhỏ:
 
 ```css
-.nut-0 { grid-column: span 2; }
+@media (max-width: 360px) {
+  body { padding: 12px; }
+  .may-tinh { padding: 12px; border-radius: 12px; }
+  .man-hinh { padding: 10px 12px; min-height: 76px; margin-bottom: 12px; }
+  .phep-tinh { font-size: 13px; }
+  .ket-qua { font-size: 28px; }
+  .ban-phim { gap: 8px; }
+  .nut { padding: 12px 0; font-size: 16px; }
+}
 ```
 
-Nút `0` nằm đúng ô đầu hàng cuối; **`grid-column: span 2`** cho nó chiếm 2 cột liền nhau → hàng cuối vẫn đủ 4 cột (0 rộng đôi + dấu chấm + nút =). Nếu không có dòng này, hàng cuối chỉ có 3 ô và chừa một lỗ trống.
+Ở màn hình 320px, khung máy tính rộng 296px sau padding, `scrollWidth` bằng đúng 320px — không tràn ngang.
 
 ## JavaScript (tóm gọn)
 
-Biến `bieuThuc = ""` lưu biểu thức dạng thô (dùng `*` và `/`).
+Biến `bieuThuc = ""` lưu biểu thức dạng thô (dùng `*` và `/`); `vuaTinhXong` đánh dấu vừa bấm `=` để quyết định nhập số mới hay tính tiếp.
 
-- **`hienThiBieuThuc(str)`**: `replaceAll` thay `*` → `×`, `/` → `÷`, `-` → `−` cho đẹp khi hiển thị (kèm khoảng trắng), `.trim()`.
-- **`tinhAnToan(expr)`** — tính an toàn:
-  1. Kiểm tra **whitelist** bằng regex `/^[0-9+\-*/().\s]+$/`: biểu thức chỉ được chứa số, 4 phép toán, ngoặc, dấu chấm, khoảng trắng. Nếu lọt ký tự lạ → `throw`.
-  2. `new Function("return (" + expr + ")")` biến chuỗi thành hàm và gọi để tính. Đây là chỗ nguy hiểm nếu nhận input tùy ý, nên bước 1 là bắt buộc để chặn chữ cái/bức tượng lạ.
-  3. Kiểm tra kết quả `typeof kq === "number" && isFinite(kq)` — chặn `Infinity`, `NaN` (ví dụ chia 0).
-  4. `Number.isInteger(kq) ? kq : parseFloat(kq.toFixed(6))` — số nguyên giữ nguyên, số lẻ làm tròn tối đa 6 chữ số thập phân để tránh `0.30000000000000004`.
-- **Sự kiện click** gắn cho mọi `.nut`:
-  - `clear`: xóa `bieuThuc`, biểu thức hiển thị về rỗng, kết quả về "0".
-  - `equals`: nếu biểu thức rỗng thì bỏ qua; thử `tinhAnToan`, hiển thị kết quả và gán `bieuThuc = String(ketQua)` để tính tiếp được; `catch` thì hiện "Lỗi" và reset.
-  - Còn lại (nút có `data-value`): nối `bieuThuc += value` rồi cập nhật dòng biểu thức bằng `hienThiBieuThuc`.
+- **`hienThiBieuThuc(str)`**: `replaceAll` thay `*` → `×`, `/` → `÷`, `-` → `−` cho đẹp khi hiển thị.
+- **`tinhAnToan(expr)`** — bộ phân tích đệ quy an toàn, không dùng `new Function`/`eval`:
+  1. Kiểm tra whitelist bằng regex `/^[0-9+\-*/().%]+$/` (có `%`); biểu thức rỗng hoặc kết thúc bằng toán tử/`(` → báo lỗi cụ thể.
+  2. Các hàm `docBieuThuc` (`+ -`), `docSoHang` (`* /`), `docThuaSo` (dấu âm/dương, hậu tố `%` chia 100), `docNguyenTo` (số, ngoặc) tính theo đúng thứ tự ưu tiên.
+  3. Chia cho 0 → `"Không thể chia cho 0"`; thiếu `)` → `"Thiếu dấu đóng ngoặc"`; biểu thức dở dang → `"Biểu thức chưa hoàn chỉnh"`.
+  4. Kết quả số nguyên giữ nguyên, số lẻ làm tròn tối đa 6 chữ số thập phân.
+- **Xử lý nhập (`xuLyNhap`)**:
+  - Chặn nhập liên tiếp toán tử, chặn `)` khi chưa có `(`, chặn toán tử khi biểu thức rỗng (trừ dấu âm đầu).
+  - Sau khi bấm `=`, dòng biểu thức hiển thị `biểu thức =`; nhập số mới thì xoá biểu thức cũ, nhập toán tử thì tính tiếp từ kết quả.
+- **`xuLyBang`**, **`xuLyXoa`**: tính kết quả (bắt lỗi bằng `try/catch`, hiện thông báo thân thiện) và xoá về trạng thái ban đầu.
+- **Bàn phím vật lý**: `document.addEventListener("keydown", ...)` ánh xạ số, `+ - * / % ( ) .`, `Enter`/`=` (tính), `Escape`/`C` (xoá).
 
 ## Chốt
 
-Bài 15 gồm: Grid 4 cột + `grid-column: span 2` cho nút 0, `:active` + `scale` cho phản hồi bấm, và JS dùng `data-*`, regex whitelist rồi mới `new Function`. Cảm ơn mọi người.
+Bài 15 gồm: HTML semantic + ARIA, Grid 4 cột 20 nút có `%`, media query cho màn hình 320px, và JS xử lý chuột + bàn phím với bộ phân tích biểu thức an toàn, thông báo lỗi rõ ràng. Cảm ơn mọi người.

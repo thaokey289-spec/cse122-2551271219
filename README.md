@@ -26,7 +26,7 @@ Tổng hợp 24 bài tập thực hành môn **Lập trình Web cơ bản (CSE12
 | [ex12](ex12/) | Lịch vạn niên — `Date`, `Intl.DateTimeFormat` | Có | [bai12.md](thuyet-trinh/bai12.md) |
 | [ex13](ex13/) | Đồng hồ số điện tử — `@keyframes`, `steps()` | Có | [bai13.md](thuyet-trinh/bai13.md) |
 | [ex14](ex14/) | 6 kỳ quan thiên nhiên Việt Nam — render từ mảng bằng `map` | Có | [bai14.md](thuyet-trinh/bai14.md) |
-| [ex15](ex15/) | Máy tính bỏ túi — `data-*`, `new Function` an toàn | Có | [bai15.md](thuyet-trinh/bai15.md) |
+| [ex15](ex15/) | Máy tính bỏ túi — `data-*`, parser biểu thức an toàn, phím tắt, responsive | Có | [bai15.md](thuyet-trinh/bai15.md) |
 | [ex16](ex16/) | Danh sách việc cần làm — CRUD, `stopPropagation` | Có | [bai16.md](thuyet-trinh/bai16.md) |
 | [ex17](ex17/) | Form đăng ký tài khoản — kiểm tra form bằng regex | Có | [bai17.md](thuyet-trinh/bai17.md) |
 | [ex18](ex18/) | Bông điên điển — `column-count`, drop cap | Không | [bai18.md](thuyet-trinh/bai18.md) |
