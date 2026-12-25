@@ -2,7 +2,13 @@ const elPhepTinh = document.getElementById("phep-tinh");
 const elKetQua = document.getElementById("ket-qua");
 const buttons = document.querySelectorAll(".nut");
 
+const TOAN_TU = ["+", "-", "*", "/", "%"];
 let bieuThuc = "";
+let vuaTinhXong = false;
+
+function laToanTu(kyTu) {
+  return TOAN_TU.includes(kyTu);
+}
 
 function hienThiBieuThuc(str) {
   return str
@@ -25,34 +31,78 @@ function tinhAnToan(expr) {
   return Number.isInteger(kq) ? kq : parseFloat(kq.toFixed(6));
 }
 
-buttons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const action = btn.dataset.action;
-    const value = btn.dataset.value;
+function hienThiKetQua(macDinh = "0") {
+  elKetQua.classList.remove("loi");
+  elKetQua.textContent = macDinh;
+}
 
-    if (action === "clear") {
+function xuLyXoa() {
+  bieuThuc = "";
+  vuaTinhXong = false;
+  elPhepTinh.textContent = "";
+  hienThiKetQua();
+}
+
+function xuLyBang() {
+  if (!bieuThuc) return;
+  const bieuThucGoc = bieuThuc;
+  try {
+    const ketQua = tinhAnToan(bieuThucGoc);
+    elPhepTinh.textContent = hienThiBieuThuc(bieuThucGoc) + " =";
+    hienThiKetQua(String(ketQua));
+    bieuThuc = String(ketQua);
+    vuaTinhXong = true;
+  } catch (err) {
+    elPhepTinh.textContent = hienThiBieuThuc(bieuThucGoc);
+    elKetQua.classList.add("loi");
+    elKetQua.textContent = err.message || "Lỗi";
+    bieuThuc = "";
+    vuaTinhXong = false;
+  }
+}
+
+function xuLyNhap(value) {
+  if (vuaTinhXong) {
+    if (laToanTu(value)) {
+      elPhepTinh.textContent = hienThiBieuThuc(bieuThuc);
+    } else {
       bieuThuc = "";
       elPhepTinh.textContent = "";
-      elKetQua.textContent = "0";
+    }
+    vuaTinhXong = false;
+  }
+
+  if (elKetQua.classList.contains("loi")) {
+    hienThiKetQua();
+  }
+
+  const cuoi = bieuThuc.slice(-1);
+  if (laToanTu(value)) {
+    const choPhepDauAm = value === "-" && (bieuThuc === "" || cuoi === "(");
+    if (!choPhepDauAm && (bieuThuc === "" || laToanTu(cuoi) || cuoi === "(")) return;
+  }
+
+  if (value === ")") {
+    const mo = (bieuThuc.match(/\(/g) || []).length;
+    const dong = (bieuThuc.match(/\)/g) || []).length;
+    if (bieuThuc === "" || dong >= mo || cuoi === "(" || ["+", "-", "*", "/"].includes(cuoi)) {
       return;
     }
+  }
 
-    if (action === "equals") {
-      if (!bieuThuc) return;
-      try {
-        const ketQua = tinhAnToan(bieuThuc);
-        elKetQua.textContent = ketQua;
-        bieuThuc = String(ketQua);
-      } catch (err) {
-        elKetQua.textContent = "Lỗi";
-        bieuThuc = "";
-      }
-      return;
-    }
+  bieuThuc += value;
+  elPhepTinh.textContent = hienThiBieuThuc(bieuThuc);
+}
 
-    if (value) {
-      bieuThuc += value;
-      elPhepTinh.textContent = hienThiBieuThuc(bieuThuc);
+buttons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const { action, value } = btn.dataset;
+    if (action === "clear") {
+      xuLyXoa();
+    } else if (action === "equals") {
+      xuLyBang();
+    } else if (value) {
+      xuLyNhap(value);
     }
   });
 });
