@@ -170,3 +170,19 @@ buttons.forEach((btn) => {
     }
   });
 });
+
+document.addEventListener("keydown", (event) => {
+  const phim = event.key;
+  const laPhimNhap = /^[0-9]$/.test(phim) || ["+", "-", "*", "/", "%", "(", ")", "."].includes(phim);
+
+  if (laPhimNhap) {
+    xuLyNhap(phim);
+    event.preventDefault();
+  } else if (phim === "Enter" || phim === "=") {
+    xuLyBang();
+    event.preventDefault();
+  } else if (phim === "Escape" || phim === "c" || phim === "C") {
+    xuLyXoa();
+    event.preventDefault();
+  }
+});
