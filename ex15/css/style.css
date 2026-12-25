@@ -94,6 +94,11 @@ body {
   transform: scale(0.96);
 }
 
+.nut:focus-visible {
+  outline: 2px solid var(--text-white);
+  outline-offset: 2px;
+}
+
 .nut-so {
   background-color: var(--btn-num);
 }
@@ -108,4 +113,38 @@ body {
 
 .nut-bang {
   background-color: var(--btn-eq);
+}
+
+@media (max-width: 360px) {
+  body {
+    padding: 12px;
+  }
+
+  .may-tinh {
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .man-hinh {
+    padding: 10px 12px;
+    min-height: 76px;
+    margin-bottom: 12px;
+  }
+
+  .phep-tinh {
+    font-size: 13px;
+  }
+
+  .ket-qua {
+    font-size: 28px;
+  }
+
+  .ban-phim {
+    gap: 8px;
+  }
+
+  .nut {
+    padding: 12px 0;
+    font-size: 16px;
+  }
 }
