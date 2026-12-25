@@ -24,8 +24,9 @@ Bài tập thực hành thuộc học phần **Lập trình Web cơ bản (CSE12
 **Xử lý tương tác (`js/script.js`)**
 
 - Nạp ở cuối `<body>` để cập nhật `src` của các thẻ `<img>` theo thời gian thực và đổi nội dung `#loi-chao` theo khung giờ.
-
-> **Lưu ý:** `index.html` tham chiếu tới `css/style.css`, `js/script.js` và thư mục `images/`, nhưng hiện repository mới có `index.html` và `css/style.css`. Cần bổ sung `js/script.js` cùng bộ ảnh số (`00.gif`–`09.gif`, `haicham.gif`) để trang chạy đầy đủ.
+- Hàm `layTenAnhSo(chuSo)` ghép tên ảnh `images/0<chữ số>.gif`; `capNhat()` lấy giờ/phút/giây từ `new Date()`, tách hàng chục (`Math.floor(x / 10)`) và hàng đơn vị (`x % 10`) để gán `src` cho 6 ảnh số.
+- `#loi-chao` đổi theo giờ: `< 12` "Chào buổi sáng", `< 18` "Chào buổi chiều", còn lại "Chào buổi tối".
+- Gọi `capNhat()` ngay khi tải trang và lặp lại mỗi giây bằng `setInterval(capNhat, 1000)`.
 
 ## Công nghệ sử dụng
 
@@ -58,6 +59,11 @@ Bài tập thực hành thuộc học phần **Lập trình Web cơ bản (CSE12
 ex13/
 ├── css/
 │   └── style.css     # Định dạng bố cục (.wrapper, .dong-ho, .khung-chao, .dau-hai-cham)
+├── images/
+│   ├── 00.gif–09.gif # Ảnh chữ số 0–9
+│   └── haicham.gif   # Dấu hai chấm phân tách giờ – phút – giây
+├── js/
+│   └── script.js     # Cập nhật đồng hồ theo giờ thực và lời chào
 ├── index.html        # Khung giao diện đồng hồ và lời chào
 ├── README.md         # Tài liệu mô tả bài tập
 └── .gitignore        # Danh sách tệp/thư mục loại trừ khi đẩy lên Git
