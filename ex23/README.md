@@ -9,6 +9,10 @@ Bài tập thực hành thuộc học phần **Lập trình Web cơ bản (CSE12
 - **Repository:** [`thaokey289-spec/cse122-2551271219`](https://github.com/thaokey289-spec/cse122-2551271219)
 - **Video demo (OBS):** `cse122_2551271219_HoangThiPhuongThao`
 
+## Ảnh chụp giao diện
+
+![Demo](screenshots/demo.png)
+
 ## Mô tả chi tiết bài tập
 
 **Cấu trúc HTML (`index.html`)**
@@ -65,6 +69,8 @@ ex23/
 │   ├── 4-fansipan.jpg
 │   ├── 5-mekong.jpg
 │   └── 6-phong-nha.jpg
+├── screenshots/
+│   └── demo.png                  # Ảnh chụp giao diện thư viện ảnh
 ├── index.html                    # Khung trang và 6 ô ảnh kèm chú thích
 ├── README.md                     # Tài liệu mô tả bài tập
 └── .gitignore                    # Danh sách tệp/thư mục loại trừ khi đẩy lên Git
