@@ -17,11 +17,11 @@ function capNhat() {
 
   const elLoiChao = document.getElementById("loi-chao");
   if (gio < 12) {
-    elLoiChao.textContent = "Chào buổi sáng";
+    elLoiChao.textContent = "Chào buổi sáng!";
   } else if (gio < 18) {
-    elLoiChao.textContent = "Chào buổi chiều";
+    elLoiChao.textContent = "Chào buổi chiều!";
   } else {
-    elLoiChao.textContent = "Chào buổi tối";
+    elLoiChao.textContent = "Chào buổi tối!";
   }
 }
 

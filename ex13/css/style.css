@@ -1,8 +1,8 @@
 :root {
   --bg-page: #f4f6f8;
   --bg-clock: #000000;
-  --bg-chao: #f1f1f1;
-  --text-red: #b22222;
+  --bg-chao: #ffffff;
+  --text-red: #c62828;
   --border-chao: #e0e0e0;
   --shadow-color: rgba(0, 0, 0, 0.08);
 }
