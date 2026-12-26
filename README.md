@@ -24,7 +24,7 @@ Tổng hợp 24 bài tập thực hành môn **Lập trình Web cơ bản (CSE12
 | [ex10](ex10/) | Trang liên hệ — validation, `:focus-visible`, ARIA | Không | [bai10.md](thuyet-trinh/bai10.md) |
 | [ex11](ex11/) | Thư viện ảnh — grid 3 cột, hover, reduced-motion | Không | [bai11.md](thuyet-trinh/bai11.md) |
 | [ex12](ex12/) | Lịch vạn niên — `Date`, `Intl.DateTimeFormat` | Có | [bai12.md](thuyet-trinh/bai12.md) |
-| [ex13](ex13/) | Đồng hồ số điện tử — `@keyframes`, `steps()` | Có | [bai13.md](thuyet-trinh/bai13.md) |
+| [ex13](ex13/) | Đồng hồ số điện tử — `@keyframes`, `steps()`, semantic & ARIA | Có | [bai13.md](thuyet-trinh/bai13.md) |
 | [ex14](ex14/) | 6 kỳ quan thiên nhiên Việt Nam — render từ mảng bằng `map` | Có | [bai14.md](thuyet-trinh/bai14.md) |
 | [ex15](ex15/) | Máy tính bỏ túi — `data-*`, parser biểu thức an toàn, phím tắt, responsive | Có | [bai15.md](thuyet-trinh/bai15.md) |
 | [ex16](ex16/) | Danh sách việc cần làm — CRUD, `stopPropagation` | Có | [bai16.md](thuyet-trinh/bai16.md) |
