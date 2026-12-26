@@ -1,5 +1,6 @@
 :root {
   --bg-page: #ffffff;
+  --bg-card: #e5e7eb;
   --text-title: #111827;
   --text-subtitle: #6b7280;
   --text-overlay: #ffffff;
@@ -65,7 +66,7 @@ body {
   overflow: hidden;
   box-shadow: var(--card-shadow);
   transition: box-shadow var(--transition-speed) ease;
-  background-color: #e5e7eb;
+  background-color: var(--bg-card);
 }
 
 .o-anh:hover,
@@ -114,5 +115,15 @@ body {
 @media (max-width: 480px) {
   .luoi-anh {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-page: #0f172a;
+    --text-title: #f9fafb;
+    --text-subtitle: #9ca3af;
+    --bg-card: #1e293b;
+    --focus-color: #93c5fd;
   }
 }
