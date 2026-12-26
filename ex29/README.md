@@ -58,6 +58,8 @@ Bài tập thực hành thuộc học phần **Lập trình Web cơ bản (CSE12
 
 ```text
 ex29/
+├── css/
+│   └── style.css   # Độ rộng khung nội dung và chiều cao
 ├── index.html      # Bảng kết quả học tập, badge trạng thái, phân trang
 ├── README.md       # Tài liệu mô tả bài tập
 └── .gitignore      # Danh sách tệp/thư mục loại trừ khi đẩy lên Git
