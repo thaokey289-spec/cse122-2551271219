@@ -127,3 +127,15 @@ body {
     --focus-color: #93c5fd;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .o-anh,
+  .o-anh img {
+    transition: none;
+  }
+
+  .o-anh:hover img,
+  .o-anh:focus-within img {
+    transform: none;
+  }
+}
