@@ -12,6 +12,7 @@
   --grid-gap: 16px;
   --zoom-scale: 1.12;
   --transition-speed: 0.4s;
+  --focus-color: #2563eb;
   --container-width: 960px;
   --font-family: Arial, Helvetica, sans-serif;
 }
@@ -67,8 +68,14 @@ body {
   background-color: #e5e7eb;
 }
 
-.o-anh:hover {
+.o-anh:hover,
+.o-anh:focus-within {
   box-shadow: var(--card-shadow-hover);
+}
+
+.o-anh:focus-visible {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 2px;
 }
 
 .o-anh img {
@@ -79,7 +86,8 @@ body {
   transition: transform var(--transition-speed) ease;
 }
 
-.o-anh:hover img {
+.o-anh:hover img,
+.o-anh:focus-within img {
   transform: scale(var(--zoom-scale));
 }
 
