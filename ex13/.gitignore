@@ -26,3 +26,6 @@ CSE122_2551271219_HoangThiPhuongThao_Bai13.mp4
 *.flv
 *.avi
 *.webm
+
+# Cho phép giữ clip demo ngắn hiển thị trong README
+!images/demo.mp4
