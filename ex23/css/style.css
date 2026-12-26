@@ -4,7 +4,7 @@
   --text-subtitle: #6b7280;
   --text-overlay: #ffffff;
   --overlay-start: rgba(0, 0, 0, 0);
-  --overlay-end: rgba(0, 0, 0, 0.72);
+  --overlay-end: rgba(0, 0, 0, 0.75);
   --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
   --card-shadow-hover: 0 10px 22px rgba(0, 0, 0, 0.2);
   --card-radius: 12px;
