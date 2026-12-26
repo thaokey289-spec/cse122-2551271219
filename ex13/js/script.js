@@ -1,8 +1,6 @@
-function layTenAnhSo(chuSo) {
-  return "images/0" + chuSo + ".gif";
-}
+const layTenAnhSo = (chuSo) => "images/0" + chuSo + ".gif";
 
-function capNhat() {
+const capNhat = () => {
   const bayGio = new Date();
   const gio = bayGio.getHours();
   const phut = bayGio.getMinutes();
@@ -27,7 +25,7 @@ function capNhat() {
   } else {
     elLoiChao.textContent = "Chào buổi tối!";
   }
-}
+};
 
 capNhat();
 setInterval(capNhat, 1000);
