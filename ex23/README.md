@@ -20,22 +20,24 @@ Bài tập thực hành thuộc học phần **Lập trình Web cơ bản (CSE12
 - Khối `.khung-trang` bao bọc toàn bộ nội dung.
 - `header.tieu-de` gồm tiêu đề `<h1>` "Thư viện ảnh — Hiệu ứng Hover" và đoạn hướng dẫn.
 - `main.luoi-anh` chứa 6 khối `.o-anh`, mỗi khối gồm thẻ `<img>` và lớp phủ `.lop-phu` ghi chú thích (Vịnh Hạ Long, Hang Sơn Đoòng, Thác Bản Giốc, Fansipan, Đồng bằng sông Cửu Long, Động Phong Nha).
+- Mỗi `<img>` có `alt`, `width`, `height` đúng kích thước ảnh gốc để tránh nhảy bố cục khi tải; mỗi `.o-anh` có `tabindex="0"` để điều hướng bằng bàn phím.
 
 **Giao diện (`css/style.css`)**
 
-- Các thông số dùng chung được khai báo bằng biến CSS: `--grid-gap`, `--card-radius`, `--card-shadow`, `--card-shadow-hover`, `--img-height`, `--zoom-scale`, `--transition-speed`, `--overlay-start`, `--overlay-end`.
+- Các thông số dùng chung được khai báo bằng biến CSS: `--grid-gap`, `--card-radius`, `--card-shadow`, `--card-shadow-hover`, `--img-height`, `--zoom-scale`, `--transition-speed: 0.4s`, `--overlay-start`, `--overlay-end: rgba(0, 0, 0, 0.75)`.
 - `.luoi-anh` dùng CSS Grid với `grid-template-columns: repeat(3, 1fr)`.
 - `.o-anh` có `position: relative` và `overflow: hidden` để ảnh phóng to không tràn ra ngoài khung; có `transition` cho `box-shadow`.
-- Khi rê chuột: `.o-anh:hover` đổi sang bóng đổ đậm hơn, `.o-anh:hover img` phóng to bằng `transform: scale(var(--zoom-scale))`.
+- Khi rê chuột hoặc focus: `.o-anh:hover, .o-anh:focus-within` đổi sang bóng đổ đậm hơn, `.o-anh:hover img, .o-anh:focus-within img` phóng to bằng `transform: scale(var(--zoom-scale))`; `.o-anh:focus-visible` hiện viền focus rõ ràng.
 - `.lop-phu` nằm sát đáy khung ảnh với nền `linear-gradient` và `pointer-events: none` để không chặn thao tác chuột.
 - Responsive: 2 cột khi màn hình ≤ 768px và 1 cột khi ≤ 480px.
+- Hỗ trợ `@media (prefers-color-scheme: dark)` đổi bộ biến màu sang nền tối `#0f172a`, chữ sáng `#f9fafb`; `@media (prefers-reduced-motion: reduce)` tắt transition và bỏ hiệu ứng phóng to cho người dùng cần giảm chuyển động.
 
 Bài tập không dùng JavaScript.
 
 ## Công nghệ sử dụng
 
 - HTML5
-- CSS3 (CSS Grid, biến CSS, `:hover`, `transform`, `transition`, `object-fit`, responsive)
+- CSS3 (CSS Grid, biến CSS, `:hover`, `:focus-within`, `:focus-visible`, `transform`, `transition`, `object-fit`, responsive, dark mode `prefers-color-scheme`, `prefers-reduced-motion`)
 - Git & GitHub
 - OBS Studio
 
