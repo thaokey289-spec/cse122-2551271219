@@ -34,7 +34,7 @@ Tổng hợp 24 bài tập thực hành môn **Lập trình Web cơ bản (CSE12
 | [ex20](ex20/) | Phòng thí nghiệm hiệu ứng ảnh — 13 bộ lọc, SVG filter, `background-clip: text` | Có | [bai20.md](thuyet-trinh/bai20.md) |
 | [ex21](ex21/) | Hệ thống bài tập Lập trình Web — `grid-template-areas`, đổi nội dung | Có | [bai21.md](thuyet-trinh/bai21.md) |
 | [ex22](ex22/) | Chế độ Tối / Sáng — biến CSS, nút toggle | Có | [bai22.md](thuyet-trinh/bai22.md) |
-| [ex23](ex23/) | Thư viện ảnh Hover — zoom + lớp phủ gradient | Không | [bai23.md](thuyet-trinh/bai23.md) |
+| [ex23](ex23/) | Thư viện ảnh Hover — zoom + lớp phủ gradient, focus, dark mode | Không | [bai23.md](thuyet-trinh/bai23.md) |
 | [ex24](ex24/) | Bảng giá khoá học — Pricing table, gói `.hot` | Không | [bai24.md](thuyet-trinh/bai24.md) |
 
 Các bài có JavaScript (9 bài): `ex12`, `ex13`, `ex14`, `ex15`, `ex16`, `ex17`, `ex20`, `ex21`, `ex22` — mỗi bài có mã nguồn riêng trong `js/script.js`.
