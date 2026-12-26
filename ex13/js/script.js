@@ -15,6 +15,10 @@ function capNhat() {
   document.getElementById("giay-chuc").src = layTenAnhSo(Math.floor(giay / 10));
   document.getElementById("giay-dv").src = layTenAnhSo(giay % 10);
 
+  document
+    .getElementById("dong-ho")
+    .setAttribute("aria-label", "Đồng hồ số chỉ " + gio + " giờ " + phut + " phút " + giay + " giây");
+
   const elLoiChao = document.getElementById("loi-chao");
   if (gio < 12) {
     elLoiChao.textContent = "Chào buổi sáng!";
